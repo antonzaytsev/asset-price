@@ -1,0 +1,14 @@
+services:
+  backend:
+    build: .
+    command: ["bundle", "exec", "rackup", "-o", "0.0.0.0", "-p", "4567"]
+    ports:
+      - "4567:4567"
+    volumes:
+      - .:/app
+      - bundle:/usr/local/bundle
+    environment:
+      - RACK_ENV=development
+
+volumes:
+  bundle:
